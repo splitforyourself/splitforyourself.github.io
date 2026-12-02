@@ -1,1 +1,141 @@
-<!doctype html><title>Split for yourself</title><h1>test</h1>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split for yourself | تمارين جيم وخطط تقسيم وتغذية</title>
+<meta name="description" content="Split for yourself: اختار نظام التمرين (Push Pull Legs، Arnold، Upper Lower، Bro، Full Body)، تابع تمارينك بالصور ونصائح التغذية لكل نظام.">
+<meta property="og:title" content="Split for yourself">
+<meta property="og:description" content="خطط تقسيم تمارين الجيم بالصور مع مؤقت راحة ونصائح تغذية.">
+<meta name="theme-color" content="#000000">
+<style>
+*{box-sizing:border-box}
+:root{--acc:#ff6a1a}
+html,body{margin:0;background:#000;color:#f5f5f5;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;font-size:15px}
+.wrap{max-width:640px;margin:0 auto;padding:24px 16px 40px;display:flex;flex-direction:column;gap:14px}
+button,input,select{font:inherit;color:inherit}
+h1{margin:0;font-size:28px}
+.sub,.note{margin:0;color:#a8a8a8;line-height:1.7}
+.card{background:#111;border:1px solid #2a2a2a;border-radius:14px;padding:4px 16px}
+.fold{width:100%;display:flex;justify-content:space-between;align-items:center;min-height:52px;background:none;border:0;font-weight:700;cursor:pointer}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:4px 0 14px}
+.form[hidden]{display:none}
+.field{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#a8a8a8}
+.field input,.field select{min-height:44px;background:#000;border:1px solid #333;border-radius:10px;padding:0 10px;font-size:16px}
+.primary{grid-column:1/-1;min-height:48px;border:0;border-radius:12px;background:var(--acc);color:#000;font-weight:700;cursor:pointer}
+.rec{margin:0 0 14px;padding:12px;border-radius:10px;background:#1d120a;border:1px solid var(--acc);line-height:1.7}
+.rec:empty{display:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chips button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;background:#111;border:1px solid #333;cursor:pointer;white-space:nowrap}
+.chips button.on{border-color:var(--acc);color:var(--acc);font-weight:700}
+.rest{background:#111;border:1px solid #2a2a2a;border-radius:14px;padding:10px 12px}
+.rest-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rest-row button{min-height:44px;min-width:52px;border-radius:10px;background:#000;border:1px solid #333;cursor:pointer}
+.rest-row button.on{border-color:var(--acc);color:var(--acc)}
+.clock{margin-inline-start:auto;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--acc)}
+.bar{height:4px;background:#222;border-radius:2px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width 1s linear}
+.count{margin:0;color:#a8a8a8;font-size:13px}
+ul.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ex{background:#111;border:1px solid #2a2a2a;border-radius:14px;overflow:hidden}
+.ex.done{opacity:.55}
+.exmain{display:flex;align-items:center;gap:12px;padding:10px}
+.check{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid #444;background:none;color:#000;font-weight:700;cursor:pointer}
+.ex.done .check{background:var(--acc);border-color:var(--acc)}
+.extext{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:none;border:0;padding:0;text-align:start;cursor:pointer}
+.extext b{font-size:16px}.extext small{color:#a8a8a8;direction:ltr}
+.extext span{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.reps{font-weight:700;color:var(--acc);white-space:nowrap;direction:ltr}
+.muscle{font-size:12px;color:#a8a8a8}
+.thumb{flex:none;width:96px;height:64px;object-fit:cover;border-radius:10px;cursor:pointer}
+.open{display:none;grid-template-columns:1fr 1fr;gap:6px;padding:0 10px 10px}
+.ex.expanded .open{display:grid}
+.info{grid-column:1/-1;padding:4px 2px;line-height:1.7}.info h3{margin:0 0 4px;font-size:15px}.info p{margin:2px 0;color:#d0d0d0}.info .wtp{color:var(--acc);font-weight:700}.wt{font-size:12px;color:#f5f5f5;background:#222;border-radius:999px;padding:1px 8px}.wnote{color:#a8a8a8;font-size:12px;margin:0}
+.open img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px}
+.reset{align-self:center;min-height:44px;padding:0 20px;border-radius:10px;background:#111;border:1px solid #333;cursor:pointer}
+.nut{padding:14px 16px}
+.nut h2{margin:0 0 8px;font-size:18px}
+.nut ul{margin:8px 0;padding-inline-start:20px;line-height:1.8}
+.pro{margin:6px 0;padding:8px 10px;border-radius:10px;background:#1d120a;border:1px solid var(--acc);line-height:1.7}
+.disc{margin:8px 0 0;color:#777;font-size:12px;line-height:1.7}
+.owner{margin:0;text-align:center;font-weight:700}
+.owner a{color:var(--acc);display:inline-flex;align-items:center;min-height:44px}
+.foot{margin:0;color:#777;font-size:12px;text-align:center;line-height:1.7}
+@media(max-width:380px){.thumb{width:72px;height:56px}.exmain{gap:8px;padding:8px}.extext b{font-size:15px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>Split for yourself</h1>
+<p class="sub">اختار النظام واليوم، وعلّم على كل تمرين وانت بتخلصه. اضغط على التمرين تشوف الصور.</p>
+<section class="card">
+<button type="button" class="fold" id="fold" aria-expanded="false"><span>حلّل الـ InBody بتاعك</span><span id="arr" aria-hidden="true">▼</span></button>
+<div class="form" id="form" hidden></div>
+<p class="rec" id="rec"></p>
+</section>
+<div class="chips" id="splits" role="tablist" aria-label="النظام"></div>
+<p class="note" id="blurb"></p>
+<div class="chips" id="days" role="tablist" aria-label="اليوم"></div>
+<div class="rest"><div class="rest-row"><strong>راحة</strong><button type="button" data-s="60">60ث</button><button type="button" data-s="90">90ث</button><button type="button" data-s="120">120ث</button><span class="clock" id="clock" dir="ltr">جاهز</span><button type="button" id="stop" hidden>إيقاف</button></div><div class="bar"><i id="bar"></i></div></div>
+<p class="count" id="count"></p>
+<p class="wnote">⚖ الأوزان المقترحة تقدير مبدئي بيتحسب من بياناتك في الـ InBody (وزن، دهون، كتلة عضلية، خبرة). ابدأ بأقل منها لو حسيت إنها تقيلة، وزوّد تدريجيًا.</p>
+<ul class="list" id="list"></ul>
+<button type="button" class="reset" id="reset">إعادة ضبط اليوم</button>
+<section class="card nut" aria-label="نصائح التغذية"><h2 id="nuth"></h2><div id="nutx"></div><ul id="tips"></ul><p class="disc">نصائح عامة للتوعية وليست بديلًا عن أخصائي تغذية، خصوصًا لو عندك مرض أو حساسية.</p></section>
+<p class="owner">المالك: <a href="https://www.instagram.com/kaporya_1" target="_blank" rel="noopener">kaporya_1 على إنستجرام</a></p>
+<p class="foot">اللي علّمت عليه بيتحفظ على الجهاز ده. صور التمارين من free-exercise-db، مجانية للاستخدام.</p>
+</main>
+<script src="img1.js"></script>
+<script src="img2.js"></script>
+<script src="img3.js"></script>
+<script src="img4.js"></script>
+<script src="img5.js"></script>
+<script src="img6.js"></script>
+<script>
+const D={"SPLITS":[{"id":"ppl","name":"Push / Pull / Legs","blurb":"سبت Push، أحد Pull، اثنين Legs، وبعدها بتعيد. 6 أيام في الأسبوع وكل عضلة بتتضرب مرتين. مناسب للمتوسط والمتقدم.","days":[{"id":"push","label":"Push","items":[["bench","4×6-10"],["incline","3×8-12"],["cross","3×12-15"],["dbpress","4×8-12"],["lat","4×12-15"],["pushdown","3×10-15"],["skull","3×10-12"]]},{"id":"pull","label":"Pull","items":[["pullup","4×6-10"],["row","4×8-10"],["cablerow","3×10-12"],["rear","3×12-15"],["shrug","3×10-12"],["curl","3×8-12"],["hammer","3×10-12"]]},{"id":"legs","label":"Legs","items":[["squat","4×6-10"],["legpress","3×10-12"],["rdl","3×8-12"],["legext","3×12-15"],["legcurl","3×12-15"],["calf","4×12-20"],["crunch","3×12-15"]]}]},{"id":"arnold","name":"Arnold Split","blurb":"صدر وضهر، كتف ودراع، رجل. 6 أيام وكل جزء مرتين في الأسبوع. للمتقدم.","days":[{"id":"cb","label":"صدر + ضهر","items":[["bench","4×6-10"],["incline","3×8-12"],["pullup","4×6-10"],["row","4×8-10"],["fly","3×12-15"],["pulldown","3×10-12"]]},{"id":"sa","label":"كتف + دراع","items":[["arnold","4×8-12"],["lat","4×12-15"],["rear","3×12-15"],["curl","3×8-12"],["skull","3×10-12"],["hammer","3×10-12"],["pushdown","3×10-15"]]},{"id":"lg","label":"رجل","items":[["squat","4×6-10"],["legpress","3×10-12"],["rdl","3×8-12"],["legext","3×12-15"],["legcurl","3×12-15"],["calf","4×12-20"],["legraise","3×12-15"]]}]},{"id":"ul","name":"Upper / Lower","blurb":"يوم علوي ويوم سفلي، 4 أيام في الأسبوع. وسط حلو بين الراحة والنتيجة.","days":[{"id":"upper","label":"Upper","items":[["bench","4×6-10"],["row","4×8-10"],["dbpress","3×8-12"],["pulldown","3×10-12"],["curl","3×10-12"],["pushdown","3×10-12"]]},{"id":"lower","label":"Lower","items":[["squat","4×6-10"],["rdl","3×8-12"],["legpress","3×10-12"],["legcurl","3×12-15"],["calf","4×12-20"],["plank","3×45 ثانية"]]}]},{"id":"bro","name":"Bro Split","blurb":"عضلة في اليوم، 5 أيام. حجم كبير على العضلة الواحدة وراحة طويلة لحد ما ترجع لها.","days":[{"id":"chest","label":"صدر","items":[["bench","4×6-10"],["incline","4×8-12"],["fly","3×12-15"],["cross","3×12-15"],["pushup","3×لحد الفشل"]]},{"id":"back","label":"ضهر","items":[["deadlift","3×5-8"],["pullup","4×6-10"],["row","4×8-10"],["cablerow","3×10-12"],["pulldown","3×10-12"]]},{"id":"shoulders","label":"كتف","items":[["dbpress","4×8-12"],["lat","4×12-15"],["rear","3×12-15"],["face","3×15"],["shrug","3×10-12"]]},{"id":"arms","label":"دراع","items":[["curl","4×8-12"],["incurl","3×10-12"],["hammer","3×10-12"],["skull","4×8-12"],["pushdown","3×10-15"],["dips","3×لحد الفشل"]]},{"id":"legs","label":"رجل","items":[["squat","4×6-10"],["legpress","4×10-12"],["lunge","3×10-12"],["legext","3×12-15"],["legcurl","3×12-15"],["calf","4×12-20"]]}]},{"id":"full","name":"Full Body","blurb":"الجسم كله في كل تمرينة، 3 أيام في الأسبوع. أحسن بداية للمبتدئ.","days":[{"id":"a","label":"يوم A","items":[["squat","3×8-10"],["bench","3×8-10"],["row","3×8-10"],["dbpress","3×10-12"],["plank","3×45 ثانية"]]},{"id":"b","label":"يوم B","items":[["deadlift","3×5-8"],["incline","3×8-12"],["pulldown","3×10-12"],["lunge","3×10-12"],["curl","2×12"],["pushdown","2×12"]]},{"id":"c","label":"يوم C","items":[["legpress","3×10-12"],["pushup","3×10-15"],["cablerow","3×10-12"],["lat","3×12-15"],["crunch","3×12-15"],["calf","3×15"]]}]}],"TIPS":{"ppl":["6 أيام تمرين يعني طاقة كتير بتتصرف. ركّز على كربوهيدرات كفاية (رز، بطاطس، شوفان، عيش) في وجبة قبل التمرين وبعده.","يوم Legs هو الأتقل على الجسم، فاكل فيه كربوهيدرات أكتر شوية وماتنامش من غير وجبة بعده.","وزّع البروتين على 4 وجبات تقريبًا (فراخ، لحمة، سمك، بيض، زبادي، فول وعدس).","يوم الراحة: قلّل الكربوهيدرات شوية بس خلي البروتين زي ما هو."],"arnold":["حجم التمرين عالي (جزئين في اليوم)، فوجبة قبل التمرين بساعة ونص فيها كربوهيدرات وبروتين مهمة جدًا.","اشرب مياه كتير وزوّد الملح الطبيعي في الأكل لو بتعرق جامد.","بعد التمرين: بروتين + كربوهيدرات (مثلًا فراخ ورز، أو زبادي وموز).","نوم 7 إلى 9 ساعات، لأن العضلة بتتبني وانت نايم."],"ul":["4 أيام تمرين تعتبر وسط، فمش لازم تزوّد السعرات كتير. زوّد حوالي 250 إلى 300 سعر لو هدفك تضخيم.","ثبّت وجبة بعد التمرين فيها بروتين وكربوهيدرات، وخلي باقي اليوم متوازن.","يوم Lower محتاج كربوهيدرات أكتر من Upper.","ما تنساش الخضار والألياف عشان الهضم."],"bro":["كل يوم عضلة واحدة بحجم كبير، فالبروتين الثابت طول الأسبوع أهم من أي وجبة لوحدها.","يوم الرجل والضهر هما الأتقل، كُل قبلهم كويس بكربوهيدرات.","خلي في اليوم 3 إلى 5 وجبات فيها بروتين.","خد لحد لتر مياه لكل ساعة تمرين لو الجو حر."],"full":["3 أيام تمرين بجسم كامل: ركّز على أكل منتظم 3 وجبات رئيسية ووجبة خفيفة، وماتدخلش في حميات صارمة.","قبل التمرين بساعة إلى ساعتين: وجبة فيها كربوهيدرات سهلة الهضم (شوفان، موز، عيش) وشوية بروتين.","بعد التمرين: وجبة فيها بروتين عشان الاستشفاء.","يوم الراحة كُل عادي، الجسم بيبني فيه برضه."]},"EX":{"bench":{"ar":"بنش بريس بار","en":"Barbell Bench Press","muscle":"صدر"},"incline":{"ar":"إنكلاين دمبل بريس","en":"Incline DB Press","muscle":"صدر"},"fly":{"ar":"دمبل فلاي","en":"Dumbbell Fly","muscle":"صدر"},"cross":{"ar":"كيبل كروس أوفر","en":"Cable Crossover","muscle":"صدر"},"pushup":{"ar":"ضغط","en":"Push-Up","muscle":"صدر"},"dbpress":{"ar":"شولدر بريس دمبل","en":"DB Shoulder Press","muscle":"كتف"},"lat":{"ar":"رفرفة جانبي","en":"Lateral Raise","muscle":"كتف"},"arnold":{"ar":"أرنولد بريس","en":"Arnold Press","muscle":"كتف"},"rear":{"ar":"رفرفة خلفي","en":"Reverse Fly","muscle":"كتف خلفي"},"face":{"ar":"فيس بول","en":"Face Pull","muscle":"كتف خلفي"},"shrug":{"ar":"شراجز","en":"Barbell Shrug","muscle":"ترابيس"},"pushdown":{"ar":"ترايسبس بوش داون","en":"Pushdown","muscle":"ترايسبس"},"skull":{"ar":"فرنش بريس","en":"Skull Crusher","muscle":"ترايسبس"},"dips":{"ar":"ديبس","en":"Dips","muscle":"ترايسبس"},"pullup":{"ar":"عقلة","en":"Pull-Up","muscle":"ضهر"},"row":{"ar":"تجديف بار","en":"Barbell Row","muscle":"ضهر"},"pulldown":{"ar":"سحب أمامي","en":"Lat Pulldown","muscle":"ضهر"},"cablerow":{"ar":"تجديف كيبل","en":"Seated Cable Row","muscle":"ضهر"},"deadlift":{"ar":"ديدليفت","en":"Deadlift","muscle":"ضهر ورجل"},"curl":{"ar":"باي بار","en":"Barbell Curl","muscle":"بايسبس"},"hammer":{"ar":"هامر كيرل","en":"Hammer Curl","muscle":"بايسبس"},"incurl":{"ar":"باي دمبل إنكلاين","en":"Incline DB Curl","muscle":"بايسبس"},"squat":{"ar":"سكوات بار","en":"Barbell Squat","muscle":"رجل"},"legpress":{"ar":"ليج بريس","en":"Leg Press","muscle":"رجل"},"rdl":{"ar":"رومانيان ديدليفت","en":"Romanian Deadlift","muscle":"رجل خلفي"},"legext":{"ar":"ليج إكستنشن","en":"Leg Extension","muscle":"رجل أمامي"},"legcurl":{"ar":"ليج كيرل","en":"Leg Curl","muscle":"رجل خلفي"},"calf":{"ar":"سمانة وقوف","en":"Calf Raise","muscle":"سمانة"},"lunge":{"ar":"لانجز دمبل","en":"DB Lunges","muscle":"رجل"},"crunch":{"ar":"كرنش كيبل","en":"Cable Crunch","muscle":"بطن"},"legraise":{"ar":"رفع رجل معلق","en":"Hanging Leg Raise","muscle":"بطن"},"plank":{"ar":"بلانك","en":"Plank","muscle":"بطن"}},"MU":{"bench":{"p":"الصدر","s":"الكتف، الترايسبس","eq":"بار"},"incline":{"p":"الصدر","s":"الكتف، الترايسبس","eq":"دمبل"},"fly":{"p":"الصدر","s":"","eq":"دمبل"},"cross":{"p":"الصدر","s":"الكتف","eq":"كيبل"},"pushup":{"p":"الصدر","s":"الكتف، الترايسبس","eq":"وزن الجسم"},"dbpress":{"p":"الكتف","s":"الترايسبس","eq":"دمبل"},"lat":{"p":"الكتف","s":"","eq":"دمبل"},"arnold":{"p":"الكتف","s":"الترايسبس","eq":"دمبل"},"rear":{"p":"الكتف","s":"","eq":"دمبل"},"face":{"p":"الكتف","s":"منتصف الضهر","eq":"كيبل"},"shrug":{"p":"الترابيس","s":"","eq":"بار"},"pushdown":{"p":"الترايسبس","s":"","eq":"كيبل"},"skull":{"p":"الترايسبس","s":"الساعد","eq":"بار ملتوي (EZ)"},"dips":{"p":"الترايسبس","s":"الصدر، الكتف","eq":"وزن الجسم"},"pullup":{"p":"الضهر (لاتس)","s":"البايسبس، منتصف الضهر","eq":"وزن الجسم"},"row":{"p":"منتصف الضهر","s":"البايسبس، الضهر (لاتس)، الكتف","eq":"بار"},"pulldown":{"p":"الضهر (لاتس)","s":"البايسبس، منتصف الضهر، الكتف","eq":"كيبل"},"cablerow":{"p":"منتصف الضهر","s":"البايسبس، الضهر (لاتس)، الكتف","eq":"كيبل"},"deadlift":{"p":"أسفل الضهر","s":"السمانة، الساعد، المؤخرة (جلوتس)، الرجل الخلفية، الضهر (لاتس)، منتصف الضهر، الرجل الأمامية، الترابيس","eq":"بار"},"curl":{"p":"البايسبس","s":"الساعد","eq":"بار"},"hammer":{"p":"البايسبس","s":"الساعد","eq":"دمبل"},"incurl":{"p":"البايسبس","s":"","eq":"دمبل"},"squat":{"p":"الرجل الأمامية","s":"السمانة، المؤخرة (جلوتس)، الرجل الخلفية، أسفل الضهر","eq":"بار"},"legpress":{"p":"الرجل الأمامية","s":"السمانة، المؤخرة (جلوتس)، الرجل الخلفية","eq":"ماكينة"},"rdl":{"p":"الرجل الخلفية","s":"السمانة، المؤخرة (جلوتس)، أسفل الضهر","eq":"بار"},"legext":{"p":"الرجل الأمامية","s":"","eq":"ماكينة"},"legcurl":{"p":"الرجل الخلفية","s":"","eq":"ماكينة"},"calf":{"p":"السمانة","s":"","eq":"ماكينة"},"lunge":{"p":"الرجل الأمامية","s":"السمانة، المؤخرة (جلوتس)، الرجل الخلفية","eq":"دمبل"},"crunch":{"p":"البطن","s":"","eq":"كيبل"},"legraise":{"p":"البطن","s":"","eq":"وزن الجسم"},"plank":{"p":"البطن","s":"","eq":"وزن الجسم"}},"WT":{"bench":{"t":"bar","r":0.85},"incline":{"t":"db","r":0.28},"fly":{"t":"db","r":0.12},"cross":{"t":"side","r":0.12},"pushup":{"t":"bw","r":0},"dbpress":{"t":"db","r":0.25},"lat":{"t":"db","r":0.07},"arnold":{"t":"db","r":0.22},"rear":{"t":"db","r":0.07},"face":{"t":"bar","r":0.2},"shrug":{"t":"bar","r":0.9},"pushdown":{"t":"bar","r":0.35},"skull":{"t":"bar","r":0.35},"dips":{"t":"bw","r":0},"pullup":{"t":"bw","r":0},"row":{"t":"bar","r":0.7},"pulldown":{"t":"bar","r":0.7},"cablerow":{"t":"bar","r":0.65},"deadlift":{"t":"bar","r":1.3,"lower":true},"curl":{"t":"bar","r":0.4},"hammer":{"t":"db","r":0.17},"incurl":{"t":"db","r":0.14},"squat":{"t":"bar","r":1,"lower":true},"legpress":{"t":"bar","r":1.8,"lower":true},"rdl":{"t":"bar","r":0.9,"lower":true},"legext":{"t":"bar","r":0.55,"lower":true},"legcurl":{"t":"bar","r":0.4,"lower":true},"calf":{"t":"bar","r":1,"lower":true},"lunge":{"t":"db","r":0.25,"lower":true},"crunch":{"t":"bar","r":0.5},"legraise":{"t":"bw","r":0},"plank":{"t":"time","r":0}}};
+const IMG=window.IMG||{};
+const KEY='gym.site.v1';
+const INIT={split:'ppl',day:{},done:{},rec:'',form:{sex:'ذكر',age:'',height:'',weight:'',fat:'',muscle:'',exp:'مبتدئ',days:'4',goal:'تضخيم عضل'}};
+let st;try{st=Object.assign({},INIT,JSON.parse(localStorage.getItem(KEY)||'{}'));st.form=Object.assign({},INIT.form,st.form)}catch(e){st=JSON.parse(JSON.stringify(INIT))}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+const FIELDS=[['sex','النوع','sel',['ذكر','أنثى']],['age','السن','num'],['height','الطول (سم)','num'],['weight','الوزن (كجم)','num'],['fat','نسبة الدهون %','num'],['muscle','الكتلة العضلية (كجم)','num'],['exp','خبرتك في الجيم','sel',['مبتدئ','متوسط','متقدم']],['days','أيام التمرين','sel',['3','4','5','6']],['goal','هدفك','sel',['تضخيم عضل','تنشيف','لياقة']]];
+function buildForm(){const f=$('form');f.textContent='';FIELDS.forEach(([k,l,t,o])=>{const lab=el('label','field');lab.append(el('span','',l));let i;if(t==='sel'){i=el('select');o.forEach(v=>{const op=el('option','',v);i.append(op)});i.value=st.form[k]}else{i=el('input');i.setAttribute('inputmode','decimal');i.dir='ltr';i.value=st.form[k]}i.addEventListener('input',()=>{if(t==='num')i.value=i.value.replace(/[^0-9.]/g,'');st.form[k]=i.value;save();nutrition();render()});lab.append(i);f.append(lab)});const b=el('button','primary','حدّد أحسن نظام ليا');b.type='button';b.onclick=()=>{const r=recommend();st.rec=r.text;st.split=r.id;save();render()};f.append(b)}
+function recommend(){const f=st.form,days=+f.days,n=f.exp==='مبتدئ';let id='ul';if(n||days<=3)id='full';else if(days===4)id='ul';else if(days===5)id='bro';else id=f.exp==='متقدم'?'arnold':'ppl';const s=D.SPLITS.find(x=>x.id===id);return{id,text:'الأنسب ليك: '+s.name+'. '+(n?'لأنك لسه في البداية، التمرين على الجسم كله أسرع طريق للتعلم.':'لأنك بتتمرن '+days+' أيام في الأسبوع.')}}
+
+const WT=D.WT,MU=D.MU;
+function est(k){const f=st.form,w=+f.weight;const m=WT[k];if(!m)return null;if(m.t==='bw')return {txt:'وزن جسمك'};if(m.t==='time')return {txt:'بالوقت'};if(!(w>0))return {need:true};
+const fem=f.sex==='أنثى';const ex={'مبتدئ':.65,'متوسط':1,'متقدم':1.25}[f.exp]||1;
+let body=1;const fat=+f.fat,smm=+f.muscle;if(smm>0){body=Math.min(1.15,Math.max(.85,smm/(w*(fem?.38:.45))))}else if(fat>0){body=Math.min(1.2,Math.max(.8,(1-fat/100)/.8))}
+const sx=fem?(m.lower?.8:.6):1;let v=w*m.r*ex*body*sx;const step=m.t==='db'?(v<12?1:2):(v<20?1:2.5);v=Math.max(m.t==='db'?2:5,Math.round(v/step)*step);
+return {txt:'حوالي '+v+' كجم'+(m.t==='db'?' لكل إيد':'')+(m.t==='side'?' لكل جنب':''),v}}
+function cur(){const s=D.SPLITS.find(x=>x.id===st.split)||D.SPLITS[0];const d=s.days.find(x=>x.id===st.day[s.id])||s.days[0];return{s,d,key:s.id+'.'+d.id}}
+function chips(box,items,sel,on){box.textContent='';items.forEach(([id,l])=>{const b=el('button',id===sel?'on':'',l);b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',id===sel);b.onclick=()=>on(id);box.append(b)})}
+function nutrition(){const {s}=cur(),f=st.form;$('nuth').textContent='نصائح التغذية لنظام '+s.name;const x=$('nutx');x.textContent='';const w=+f.weight;if(w>0){const p=el('p','pro','البروتين المناسب ليك تقريبًا: '+Math.round(w*1.6)+' إلى '+Math.round(w*2.2)+' جرام في اليوم.');x.append(p)}if(f.goal==='تنشيف')x.append(el('p','pro','هدفك تنشيف: خلي عجز السعرات بسيط (حوالي 300 إلى 500 سعر) وأبقى على البروتين عالي.'));if(f.goal==='تضخيم عضل')x.append(el('p','pro','هدفك تضخيم: زوّد السعرات حوالي 250 إلى 300 فوق احتياجك.'));const t=$('tips');t.textContent='';(D.TIPS[s.id]||[]).forEach(v=>t.append(el('li','',v)))}
+function render(){const {s,d,key}=cur();const done=st.done[key]||[];
+chips($('splits'),D.SPLITS.map(x=>[x.id,x.name]),s.id,id=>{st.split=id;save();render()});
+$('blurb').textContent=s.blurb;
+chips($('days'),s.days.map(x=>[x.id,x.label]),d.id,id=>{st.day[s.id]=id;save();render()});
+$('count').textContent=done.length+' من '+d.items.length+' تمارين اتعملت';
+$('rec').textContent=st.rec;
+const ul=$('list');ul.textContent='';
+d.items.forEach(([k,reps])=>{const e=D.EX[k];const li=el('li','ex'+(done.includes(k)?' done':''));
+const m=el('div','exmain');const c=el('button','check',done.includes(k)?'✓':'');c.type='button';c.setAttribute('aria-pressed',done.includes(k));c.setAttribute('aria-label','تم: '+e.ar);
+c.onclick=()=>{const cd=st.done[key]||[];st.done[key]=cd.includes(k)?cd.filter(x=>x!==k):cd.concat(k);save();render()};
+const tx=el('button','extext');tx.type='button';tx.setAttribute('aria-expanded','false');const b=el('b','',e.ar);const sm=el('small','',e.en);const sp=el('span');sp.append(el('span','reps',reps),el('span','muscle',e.muscle));const es=est(k);if(es&&!es.need)sp.append(el('span','wt','⚖ '+es.txt));tx.append(b,sm,sp);
+const im=el('img','thumb');im.src=IMG[k+'0'];im.alt=e.ar+': وضع البداية';im.loading='lazy';
+const tog=()=>{const x=li.classList.toggle('expanded');tx.setAttribute('aria-expanded',x)};tx.onclick=tog;im.onclick=tog;
+m.append(c,tx,im);const op=el('div','open');const inf=el('div','info');const mi=MU[k]||{};inf.append(el('h3','','بيشتغل على إيه'));inf.append(el('p','','أساسي: '+(mi.p||e.muscle)+(mi.s?'. مساعد: '+mi.s:'')+'.'));if(mi.eq)inf.append(el('p','','الأداة: '+mi.eq+'.'));const es2=est(k);const wp=el('p','wtp');if(es2&&es2.need)wp.textContent='دخّل وزنك في الـ InBody فوق عشان أحسبلك وزن البداية.';else if(es2)wp.textContent='وزن بداية مقترح: '+es2.txt+'. ده تقدير مبدئي من بياناتك، مش رقم ثابت.';inf.append(wp);op.append(inf);[0,1].forEach(n=>{const i=el('img');i.src=IMG[k+n];i.alt=e.ar+(n?': وضع النهاية':': وضع البداية');i.loading='lazy';op.append(i)});op.insertBefore(inf,op.firstChild);li.append(m,op);ul.append(li)});
+nutrition()}
+$('fold').onclick=()=>{const f=$('form');f.hidden=!f.hidden;$('fold').setAttribute('aria-expanded',!f.hidden);$('arr').textContent=f.hidden?'▼':'▲'};
+$('reset').onclick=()=>{const {key}=cur();st.done[key]=[];save();render()};
+let left=0,total=0,timer=null;
+function tick(){const m=Math.floor(left/60),s=String(left%60).padStart(2,'0');$('clock').textContent=left>0?m+':'+s:'جاهز';$('bar').style.width=left>0&&total?(left/total*100)+'%':'0%';$('stop').hidden=left<=0;document.querySelectorAll('.rest-row [data-s]').forEach(b=>b.classList.toggle('on',left>0&&+b.dataset.s===total))}
+function start(s){clearInterval(timer);total=left=s;tick();timer=setInterval(()=>{left--;if(left<=0){clearInterval(timer);left=0}tick()},1000)}
+document.querySelectorAll('.rest-row [data-s]').forEach(b=>b.onclick=()=>start(+b.dataset.s));
+$('stop').onclick=()=>{clearInterval(timer);left=0;tick()};
+buildForm();render();
+</script>
+</body>
+</html>
