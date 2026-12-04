@@ -8,6 +8,9 @@
 <meta property="og:title" content="Split for yourself">
 <meta property="og:description" content="خطط تقسيم تمارين الجيم بالصور مع مؤقت راحة ونصائح تغذية.">
 <meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+
 <style>
 *{box-sizing:border-box}
 :root{--acc:#ff6a1a}
@@ -138,5 +141,6 @@ document.querySelectorAll('.rest-row [data-s]').forEach(b=>b.onclick=()=>start(+
 $('stop').onclick=()=>{clearInterval(timer);left=0;tick()};
 buildForm();render();
 </script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js')})}</script>
 </body>
 </html>
